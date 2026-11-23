@@ -1,23 +1,23 @@
 const models = require('../models');
-const Domo = models.Domo;
+const Task = models.Task;
 
 const statsPage = async (req,res) => {
     return res.render('statistics');
 };
 
-const getDomos = async (req,res) => {
+const getTasks = async (req,res) => {
     try{
         const query = {owner: req.session.account._id};
-        const docs = await Domo.find(query).select('name age rank').lean().exec();
+        const docs = await Task.find(query).select('title dueDate Description').lean().exec();
         
-        return res.json({domos: docs});
+        return res.json({tasks: docs});
     } catch(err){
         console.log(err);
-        return res.status(500).json({error: 'Error retrieving domos!'});
+        return res.status(500).json({error: 'Error retrieving tasks!'});
     }
 };
 
 module.exports = {
     statsPage,
-    getDomos,
+    getTasks,
 };

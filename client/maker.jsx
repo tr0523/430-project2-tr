@@ -3,97 +3,103 @@ const React = require('react');
 const {useState, useEffect} = React;
 const {createRoot} = require('react-dom/client');
 
-const handleDomo = (e, onDomoAdded) => {
+const handleTask = (e, onTaskAdded) => {
     e.preventDefault();
     helper.hideError();
 
-    const name = e.target.querySelector('#domoName').value;
-    const age = e.target.querySelector('#domoAge').value;
-    const rank = e.target.querySelector('#domoRank').value;
+    const title = e.target.querySelector('#taskTitle').value;
+    const dueDate = e.target.querySelector('#taskDueDate').value;
+    const description = e.target.querySelector('#taskDescription').value;
+    const done = e.target.querySelector('#taskDone').value;
 
-    if(!name || !age || !rank) {
+    if(!title || !dueDate || !description) {
         helper.handleError('All fields are required');
         return false;
     }
 
-    helper.sendPost(e.target.action, {name,age,rank}, onDomoAdded);
+    helper.sendPost(e.target.action, {title,dueDate,description,done}, onTaskAdded);
     return false;
 }
 
-const DomoForm = (props) => {
+const TaskForm = (props) => {
     return(
-        <form id="domoForm"
-            onSubmit={(e) => handleDomo(e,props.triggerReload)}
-            name="domoForm"
+        <form id="taskForm"
+            onSubmit={(e) => handleTask(e,props.triggerReload)}
+            name="taskForm"
             action="/maker"
             method="POST"
-            className="domoForm"
+            className="taskForm"
         >
             <label htmlFor="name">Name: </label>
-            <input id="domoName" type="text" name="name" placeholder="Domo Name" />
-            <label htmlFor="rank">Rank: </label>
-            <input id="domoRank" type="text" name="rank" placeholder="Domo Rank" />
-            <label htmlFor="age">Age: </label>
-            <input id="domoAge" type="number" min="0" name="age" />
-            <input className="makeDomoSubmit" type="submit" value="Make Domo"/>
+            <input id="taskTitle" type="text" name="title" placeholder="Task Title" />
+            <label htmlFor="description">Description: </label>
+            <input id="taskDescription" type="text" name="description" placeholder="Description" />
+            <label htmlFor="dueDate">Due Date: </label>
+            <input id="taskDueDate" type="date" min="0" name="dueDate" />
+            <label htmlFor="done">Completed: </label>
+            <input id="taskDone" type="checkbox" min="0" name="done" />
+            <input className="makeTaskSubmit" type="submit" value="Make Task"/>
         </form>
     );
 };
 
-const DomoList = (props) => {
-    const [domos, setDomos] = useState(props.domos);
+const TaskList = (props) => {
+    const [tasks, setTasks] = useState(props.tasks);
 
     useEffect(() => {
-        const loadDomosFromServer = async () => {
-            const response = await fetch('/getDomos');
+        const loadTasksFromServer = async () => {
+            const response = await fetch('/getTasks');
             const data = await response.json();
-            setDomos(data.domos);
+            setTasks(data.tasks);
         };
-        loadDomosFromServer();
-    }, [props.reloadDomos]);
+        loadTasksFromServer();
+    }, [props.reloadTasks]);
 
-    const test = domos ?? "EMPTY";
-    var domoLength = 0;
+    const test = tasks ?? "EMPTY";
+    var taskListLength = 0;
     if(test != "EMPTY"){
-        domoLength = domos.length;
+        taskListLength = tasks.length;
     }
 
-    if(domoLength === 0){
+    if(taskListLength === 0){
         return(
-            <div className="domoList">
-                <h3 className="emptyDomo">No Domos Yet!</h3>
+            <div className="taskList">
+                <h3 className="emptyTaskList">No Tasks Yet!</h3>
             </div>
         );
     }
 
-    const domoNodes = domos.map(domo =>{
-        return (
-            <div key={domo.id} className="domo">
+    const taskNodes = tasks.map(task =>{
+        if(task.done != "on"){
+            return (
+            <div key={task.id} className="task">
                 <img src="/assets/img/domoface.jpeg" alt="domo face" className="domoFace" />
-                <h3 className="domoName">Name: {domo.name}</h3>
-                <h3 className="domoAge">Age: {domo.age}</h3>
-                <h3 className="domoRank">Rank: {domo.rank}</h3>
+                <h3 className="taskTitle">Name: {task.title}</h3>
+                <h3 className="taskDueDate">Due Date: {task.dueDate}</h3>
+                <h3 className="taskDescription">Description: {task.description}</h3>
+                <h3 className="taskDone">Completed: {task.done}</h3>
             </div>
         );
+        }
     });
 
     return(
-        <div className="domoList">
-            {domoNodes}
+        <div className="taskList">
+            {taskNodes}
         </div>
     );
 };
 
 const App = () => {
-    const [reloadDomos, setReloadDomos] = useState(false);
+    const [reloadTasks, setReloadTasks] = useState(false);
 
     return (
         <div>
-            <div id="makeDomo">
-                <DomoForm triggerReload={() => setReloadDomos(!reloadDomos)} />
+            <div id="makeTasks">
+                <TaskForm triggerReload={() => setReloadTasks(!reloadTasks)} />
             </div>
-            <div id="domos">
-                <DomoList domos={[]} reloadDomos={reloadDomos} />
+            <div id="tasks">
+                <TaskList tasks={[]} reloadTasks={reloadTasks} />
             </div>
         </div>
     );

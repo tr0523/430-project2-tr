@@ -47,31 +47,50 @@ nav:nth-child(1) {
     background-color: #66bdff;
 }
 
-.domoForm {
+.taskForm {
     border: 2px solid #338acc;
-    height: 35px;
-    width: 1050px;
-    margin-top:0px;
-    padding-top:10px;
+    display:flex;
+    flex-direction:column;
+    height: fit-content;
+    width: 50%;
+    margin: 0 auto;
+    margin-top:10px;
+    padding:10px;
     background-color: #55acee;
     border-bottom-right-radius: 4px;
     border-top-right-radius: 4px;
+    border-bottom-left-radius: 4px;
+    border-top-left-radius: 4px;
+    
 }
 
-.domoForm label {
+
+.taskForm label {
     display: inline-block;
-    width: 75px;
+    width: fit-content;
     margin-left: 10px;
     font-size: 1.2em;
     float: left;
     color: white;
+    margin: 0 auto;
 }
 
-.domoForm input[type=text] {
+.taskForm input {
+    margin: 0 auto;
+    margin-bottom: 10px;
+}
+
+.taskForm input[type=text] {
     float:left;
+    width: 50%;
 }
 
-.makeDomoSubmit {
+.taskForm input[type=date] {
+    float:left;
+    width: 50%;
+}
+
+.makeTaskSubmit {
     transition: background-color 0.4s ease;
     display: inline;
     width: 90px;
@@ -81,11 +100,11 @@ nav:nth-child(1) {
     text-decoration: none;
 }
 
-.makeDomoSubmit:link, .makeDomoSubmit:visited, .makeDomoSubmit:hover, .makeDomoSubmit:active {
+.makeTaskSubmit:link, .makeTaskSubmit:visited, .makeTaskSubmit:hover, .makeTaskSubmit:active {
     color: white;
 }
 
-.makeDomoSubmit:hover {
+.makeTaskSubmit:hover {
     transition: background-color 0.4s ease;
     background-color: #338acc;
 }
@@ -151,7 +170,7 @@ nav:nth-child(1) {
     display: none;
 }
 
-#domoMessage {
+#feedbackMessage {
     top: 250px;
     width: 250px;
     height: 650px;
@@ -161,7 +180,7 @@ nav:nth-child(1) {
     overflow: hidden;
 }
 
-#domoMessage h3 {
+#feedbackMessage h3 {
     width: 200px;
     position: absolute;
     top: 0px;
@@ -181,7 +200,7 @@ nav:nth-child(1) {
     font-style: italic;
 }
 
-#domo {
+#task {
     z-index: 225;
     margin-top: -20px;
     margin-left: 135px;
@@ -192,7 +211,7 @@ nav:nth-child(1) {
     transform: rotate(330deg);
 }
 
-#domos {
+#tasks {
     width: 40%;
     min-width: 400px;
     border: 2px solid #55acee;
@@ -201,7 +220,7 @@ nav:nth-child(1) {
     margin-top: 100px;
 }
 
-.domo {
+.task {
     width: 95%;
     margin: 0 auto;
     margin-top: 2px;
@@ -214,7 +233,7 @@ nav:nth-child(1) {
     overflow: hidden;
 }
 
-.domo:hover {
+.task:hover {
     transition: border-color 0.2s ease-out;
     border-color: rgba(255,255,255, 0.8);
     transition: background-color 2.6s ease-out;
@@ -231,7 +250,7 @@ img.domoFace {
     float:left;
 }
 
-h3.emptyDomo {
+h3.emptyTaskList {
     width: 400px;
     font-size: 1.5em;
     margin: 0 auto;
@@ -239,7 +258,7 @@ h3.emptyDomo {
     margin-top: 18px;
 }
 
-h3.domoName {
+h3.taskTitle {
     float:left;
     width: 200px;
     font-weight: bold;
@@ -247,7 +266,7 @@ h3.domoName {
     font-size: 1.5em;
 }
 
-h3.domoAge {
+h3.taskDueDate {
     float:right;
     text-align: left;
     width: 100px;
@@ -256,19 +275,28 @@ h3.domoAge {
     font-size: 1.5em;
 }
 
-h3.domoRank {
+h3.taskDescription {
     float:right;
     text-align: left;
     width: 100px;
     font-weight: bold;
-    padding-right: 40px;
+    padding-right: 60px;
     font-size: 1.5em;
 }
 
-.domo:first-child {
+h3.taskDone {
+    float:right;
+    text-align: left;
+    width: 100px;
+    font-weight: bold;
+    padding-right: 60px;
+    font-size: 1.5em;
+}
+
+.task:first-child {
     margin-top: 10px;
 }
 
-.domo:last-child {
+.task:last-child {
     margin-bottom:10px;
 }

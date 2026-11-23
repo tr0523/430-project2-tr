@@ -7,66 +7,80 @@ const {useState, useEffect} = React;
 const {createRoot} = require('react-dom/client');
 
 
-const DomoStats = (props) => {
-    const [domos, setDomos] = useState(props.domos);
+const TaskStats = (props) => {
+    const handleTask = (e, onTaskAdded) => {
+        e.preventDefault();
+        helper.hideError();
+    
+        const title = e.target.querySelector('#taskTitle').value;
+        const dueDate = e.target.querySelector('#taskDueDate').value;
+        const description = e.target.querySelector('#taskDescription').value;
+        const done = e.target.querySelector('#taskDone').value;
+    
+        if(!title || !dueDate || !description) {
+            helper.handleError('All fields are required');
+            return false;
+        }
+    
+        helper.sendPost(e.target.action, {title,dueDate,description,done}, onTaskAdded);
+        return false;
+    }
+};
+
+const TaskList = (props) => {
+    const [tasks, setTasks] = useState(props.tasks);
 
     useEffect(() => {
-        const loadDomosFromServer = async () => {
-            const response = await fetch('/getDomos');
+        const loadTasksFromServer = async () => {
+            const response = await fetch('/getTasks');
             const data = await response.json();
-            setDomos(data.domos);
+            setTasks(data.tasks);
         };
-        loadDomosFromServer();
-    }, [props.reloadDomos]);
+        loadTasksFromServer();
+    }, [props.reloadTasks]);
 
-    const test = domos ?? "EMPTY";
-    var domoLength = 0;
+    const test = tasks ?? "EMPTY";
+    var taskListLength = 0;
     if(test != "EMPTY"){
-        domoLength = domos.length;
+        taskListLength = tasks.length;
     }
 
-    if(domoLength === 0){
+    if(taskListLength === 0){
         return(
-            <div className="domoStats">
-                <h3>You do not have any domos yet.</h3>
+            <div className="taskList">
+                <h3 className="emptyTaskList">No Tasks Yet!</h3>
             </div>
         );
     }
 
-    var plural = "s";
-    if(domoLength === 1){
-        plural = "";
-    }
-
-    console.log(domos);
-    var youngestAge = Number.MAX_VALUE;
-    domos.forEach(domo =>{
-        if(domo.age < youngestAge){
-            youngestAge = domo.age;
-        }
-    });
-    
-    var oldestAge = Number.MIN_VALUE;
-    domos.forEach(domo =>{
-        if(domo.age > oldestAge){
-            oldestAge = domo.age;
+    const taskNodes = tasks.map(task =>{
+        if(task.done == "on"){
+            return (
+            <div key={task.id} className="task">
+                <img src="/assets/img/domoface.jpeg" alt="domo face" className="domoFace" />
+                <h3 className="taskTitle">Name: {task.title}</h3>
+                <h3 className="taskDueDate">Due Date: {task.dueDate}</h3>
+                <h3 className="taskDescription">Description: {task.description}</h3>
+                <h3 className="taskDone">Completed: {task.done}</h3>
+            </div>
+        );
         }
     });
 
     return(
-        <div className="domoStats">
-            <h3>You have {domoLength} domo{plural}.  Your youngest domo is {youngestAge} and your oldest domo is {oldestAge}.</h3>
+        <div className="taskList">
+            {taskNodes}
         </div>
     );
 };
 
 const Stats = () => {
-    const [reloadDomos, setReloadDomos] = useState(false);
+    const [reloadTasks, setReloadTasks] = useState(false);
 
     return (
         <div>
-            <div id="domos">
-                <DomoStats domos={[]} reloadDomos={reloadDomos} />
+            <div id="tasks">
+                <TaskList tasks={[]} reloadTasks={reloadTasks} />
             </div>
         </div>
     );
