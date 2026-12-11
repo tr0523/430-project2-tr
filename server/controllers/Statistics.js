@@ -8,7 +8,7 @@ const statsPage = async (req,res) => {
 const getTasks = async (req,res) => {
     try{
         const query = {owner: req.session.account._id};
-        const docs = await Task.find(query).select('title dueDate Description').lean().exec();
+        const docs = await Task.find(query).select('title dueDate Description done').lean().exec();
         
         return res.json({tasks: docs});
     } catch(err){

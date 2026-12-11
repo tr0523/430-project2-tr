@@ -27,6 +27,17 @@ const TaskStats = (props) => {
     }
 };
 
+const handleEditTask = (e, onTaskMoved) => {
+    e.preventDefault();
+    helper.hideError();
+
+    const done = false;
+    const createdDate = e.target.querySelector('.createdDate').innerHTML;
+
+    helper.moveTask(e.target.action, {done,createdDate}, onTaskMoved);
+    return false;
+}
+
 const TaskList = (props) => {
     const [tasks, setTasks] = useState(props.tasks);
 
@@ -54,15 +65,21 @@ const TaskList = (props) => {
     }
 
     const taskNodes = tasks.map(task =>{
-        if(task.done == "on"){
+        if(task.done == "true"){
             return (
-            <div key={task.id} className="task">
-                <img src="/assets/img/domoface.jpeg" alt="domo face" className="domoFace" />
-                <h3 className="taskTitle">Name: {task.title}</h3>
-                <h3 className="taskDueDate">Due Date: {task.dueDate}</h3>
-                <h3 className="taskDescription">Description: {task.description}</h3>
-                <h3 className="taskDone">Completed: {task.done}</h3>
-            </div>
+            <form key={task.createdDate}
+            onSubmit={(e) => handleEditTask(e,props.triggerReload)}
+            action="/mover"
+            method="POST"
+            className="task"
+        >
+            <h3 className="taskTitle" content={task.createdDate}>{task.title}</h3>
+            <h3 className="taskDueDate">{task.dueDate}</h3>
+            <h3 className="taskDescription">{task.description}</h3>
+            <h3 className="taskDone">Incomplete</h3>
+            <input className="checkTaskSubmit" type="submit" value="Check"/>
+            <h3 className="createdDate" value={task.createdDate}>{task.createdDate}</h3>
+        </form>
         );
         }
     });

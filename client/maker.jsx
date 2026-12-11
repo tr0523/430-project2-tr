@@ -10,7 +10,8 @@ const handleTask = (e, onTaskAdded) => {
     const title = e.target.querySelector('#taskTitle').value;
     const dueDate = e.target.querySelector('#taskDueDate').value;
     const description = e.target.querySelector('#taskDescription').value;
-    const done = e.target.querySelector('#taskDone').value;
+    const done = e.target.querySelector('#taskDone').checked;
+    console.log(done);
 
     if(!title || !dueDate || !description) {
         helper.handleError('All fields are required');
@@ -18,6 +19,17 @@ const handleTask = (e, onTaskAdded) => {
     }
 
     helper.sendPost(e.target.action, {title,dueDate,description,done}, onTaskAdded);
+    return false;
+}
+
+const handleEditTask = (e, onTaskMoved) => {
+    e.preventDefault();
+    helper.hideError();
+
+    const done = true;
+    const createdDate = e.target.querySelector('.createdDate').innerHTML;
+
+    helper.moveTask(e.target.action, {done,createdDate}, onTaskMoved);
     return false;
 }
 
@@ -37,7 +49,7 @@ const TaskForm = (props) => {
             <label htmlFor="dueDate">Due Date: </label>
             <input id="taskDueDate" type="date" min="0" name="dueDate" />
             <label htmlFor="done">Completed: </label>
-            <input id="taskDone" type="checkbox" min="0" name="done" />
+            <input id="taskDone" type="checkbox" name="done" />
             <input className="makeTaskSubmit" type="submit" value="Make Task"/>
         </form>
     );
@@ -70,15 +82,23 @@ const TaskList = (props) => {
     }
 
     const taskNodes = tasks.map(task =>{
-        if(task.done != "on"){
+        console.log(task.createdDate);
+        
+        if(task.done != "true"){
             return (
-            <div key={task.id} className="task">
-                <img src="/assets/img/domoface.jpeg" alt="domo face" className="domoFace" />
-                <h3 className="taskTitle">Name: {task.title}</h3>
-                <h3 className="taskDueDate">Due Date: {task.dueDate}</h3>
-                <h3 className="taskDescription">Description: {task.description}</h3>
-                <h3 className="taskDone">Completed: {task.done}</h3>
-            </div>
+            <form key={task.createdDate}
+            onSubmit={(e) => handleEditTask(e,props.triggerReload)}
+            action="/mover"
+            method="POST"
+            className="task"
+        >
+            <h3 className="taskTitle" content={task.createdDate}>{task.title}</h3>
+            <h3 className="taskDueDate">{task.dueDate}</h3>
+            <h3 className="taskDescription">{task.description}</h3>
+            <h3 className="taskDone">Incomplete</h3>
+            <input className="checkTaskSubmit" type="submit" value="Check"/>
+            <h3 className="createdDate" value={task.createdDate}>{task.createdDate}</h3>
+        </form>
         );
         }
     });

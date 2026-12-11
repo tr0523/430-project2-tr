@@ -35,7 +35,7 @@ const makeTasks = async (req,res) => {
 const getTasks = async (req,res) => {
     try{
         const query = {owner: req.session.account._id};
-        const docs = await Task.find(query).select('title dueDate description done').lean().exec();
+        const docs = await Task.find(query).select('title dueDate description done createdDate').lean().exec();
         
         return res.json({tasks: docs});
     } catch(err){
@@ -44,8 +44,33 @@ const getTasks = async (req,res) => {
     }
 };
 
+const moveTasks = async (req,res) => { 
+    const taskData = {
+        done : req.body.done,
+        createdDate : req.body.createdDate,
+    }
+
+    const target = taskData.done;
+    var start = false;
+    if(taskData.done == false){
+        //start = true;
+    }
+
+    try{
+        const query = {owner: req.session.account._id, createdDate: taskData.createdDate};
+
+        const docs = await Task.find(query).findOneAndUpdate({done:`${!target}`},{done:`${target}`});
+        return res.status(200).json({docs});
+    } catch(err){
+        console.log(err);
+        return res.status(500).json({error: 'An error occurred moving the task!'});
+    }
+
+};
+
 module.exports = {
     makerPage,
     makeTasks,
+    moveTasks,
     getTasks,
 };

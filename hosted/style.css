@@ -222,6 +222,7 @@ nav:nth-child(1) {
 
 .task {
     width: 95%;
+    display: flex;
     margin: 0 auto;
     margin-top: 2px;
     margin-bottom: 2px;
@@ -240,16 +241,6 @@ nav:nth-child(1) {
     background-color: #66bfff;
 }
 
-img.domoFace {
-    margin-left: 25px;
-    margin-right: 10px;
-    height: 50px;
-    width: 50px;
-    border-radius: 4px;
-    margin-top:10px;
-    float:left;
-}
-
 h3.emptyTaskList {
     width: 400px;
     font-size: 1.5em;
@@ -259,7 +250,7 @@ h3.emptyTaskList {
 }
 
 h3.taskTitle {
-    float:left;
+    float:none;
     width: 200px;
     font-weight: bold;
     padding-left: 65px;
@@ -267,7 +258,7 @@ h3.taskTitle {
 }
 
 h3.taskDueDate {
-    float:right;
+    float:none;
     text-align: left;
     width: 100px;
     font-weight: bold;
@@ -276,7 +267,7 @@ h3.taskDueDate {
 }
 
 h3.taskDescription {
-    float:right;
+    float:none;
     text-align: left;
     width: 100px;
     font-weight: bold;
@@ -285,9 +276,9 @@ h3.taskDescription {
 }
 
 h3.taskDone {
-    float:right;
+    float:none;
     text-align: left;
-    width: 100px;
+    width: 10%;
     font-weight: bold;
     padding-right: 60px;
     font-size: 1.5em;
@@ -299,4 +290,8 @@ h3.taskDone {
 
 .task:last-child {
     margin-bottom:10px;
+}
+
+.createdDate {
+    visibility: collapse;
 }

@@ -14,6 +14,8 @@ const router = (app) => {
     app.get('/maker', mid.requiresLogin, controllers.Task.makerPage);
     app.post('/maker', mid.requiresLogin, controllers.Task.makeTasks);
 
+    app.post('/mover', mid.requiresLogin, controllers.Task.moveTasks);
+
     app.get('/statistics', mid.requiresLogin, controllers.Statistics.statsPage);
 
 
