@@ -21,6 +21,10 @@ const router = (app) => {
 
     app.get('/', mid.requiresSecure, mid.requiresLogout, controllers.Account.loginPage);
 
+    //The '/*wild' phrase was gotten from https://github.com/IGM-RichMedia-at-RIT/basic-socket-io-done/blob/master/server/router.js
+    //checkpoint
+    app.get('/*wild', controllers.NotFound.notFoundPage);
+
 };
 
 module.exports = router;
