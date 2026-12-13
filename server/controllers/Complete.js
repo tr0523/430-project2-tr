@@ -1,8 +1,8 @@
 const models = require('../models');
 const Task = models.Task;
 
-const statsPage = async (req,res) => {
-    return res.render('statistics');
+const completePage = async (req,res) => {
+    return res.render('complete');
 };
 
 const getTasks = async (req,res) => {
@@ -18,6 +18,6 @@ const getTasks = async (req,res) => {
 };
 
 module.exports = {
-    statsPage,
+    completePage,
     getTasks,
 };

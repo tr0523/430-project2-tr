@@ -16,15 +16,14 @@ const router = (app) => {
 
     app.post('/mover', mid.requiresLogin, controllers.Task.moveTasks);
 
-    app.get('/statistics', mid.requiresLogin, controllers.Statistics.statsPage);
+    app.get('/complete', mid.requiresLogin, controllers.Complete.completePage);
 
 
     app.get('/', mid.requiresSecure, mid.requiresLogout, controllers.Account.loginPage);
 
     //The '/*wild' phrase was gotten from https://github.com/IGM-RichMedia-at-RIT/basic-socket-io-done/blob/master/server/router.js
     //checkpoint
-    app.get('/*wild', controllers.NotFound.notFoundPage);
-
+    app.get('/*wild', mid.requiresSecure, mid.requiresLogout, controllers.Account.loginPage);
 };
 
 module.exports = router;

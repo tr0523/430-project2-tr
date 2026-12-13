@@ -7,25 +7,6 @@ const {useState, useEffect} = React;
 const {createRoot} = require('react-dom/client');
 
 
-const TaskStats = (props) => {
-    const handleTask = (e, onTaskAdded) => {
-        e.preventDefault();
-        helper.hideError();
-    
-        const title = e.target.querySelector('#taskTitle').value;
-        const dueDate = e.target.querySelector('#taskDueDate').value;
-        const description = e.target.querySelector('#taskDescription').value;
-        const done = e.target.querySelector('#taskDone').value;
-    
-        if(!title || !dueDate || !description) {
-            helper.handleError('All fields are required');
-            return false;
-        }
-    
-        helper.sendPost(e.target.action, {title,dueDate,description,done}, onTaskAdded);
-        return false;
-    }
-};
 
 const handleEditTask = (e, onTaskMoved) => {
     e.preventDefault();
@@ -91,11 +72,19 @@ const TaskList = (props) => {
     );
 };
 
-const Stats = () => {
+const CompletePage = () => {
     const [reloadTasks, setReloadTasks] = useState(false);
 
     return (
-        <div>
+        <div class="taskApp">
+            <div class="sidebar">
+                <nav>
+                    <div class="navlink"><a href="/maker">Tasks</a></div>
+                    <div class="navlink"><a href="/complete">Complete</a></div>
+                    <div class="navlink"><a href="/settings">Settings</a></div>
+                    <div class="navlink"><a href="/logout">Log out</a></div>
+                </nav>
+            </div>
             <div id="tasks">
                 <TaskList tasks={[]} reloadTasks={reloadTasks} />
             </div>
@@ -105,9 +94,9 @@ const Stats = () => {
 
 const init = () => {
 
-    const root = createRoot(document.getElementById('stats'));
+    const root = createRoot(document.getElementById('complete'));
 
-    root.render(<Stats />);
+    root.render(<CompletePage />);
 };
 
 window.onload = init;

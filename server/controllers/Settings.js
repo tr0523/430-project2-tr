@@ -1,15 +1,15 @@
 const models = require('../models');
 const Account = models.Account;
 
-const notFoundPage = (req,res) => {
-    return res.render('notFound');
+const settingsPage = (req,res) => {
+    return res.render('settings');
 };
 
-const notFound = (req,res) => {
+const settings = (req,res) => {
     return res.status(404).json({error: 'Page not found!'});
 };
 
 module.exports = {
-    notFound,
-    notFoundPage
+    settings,
+    settingsPage
 };

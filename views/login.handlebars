@@ -2,23 +2,25 @@
 <head>
   <meta charset="utf-8"/>
   <title>Task Tracker</title>
-  <link rel="shortcut icon" href="/assets/img/favicon.png"/>
+  <link rel="shortcut icon" href="/assets/img/faviconNew.png"/>
   <link rel="stylesheet" type="text/css" href="/assets/style.css"/>
 </head>
 <body> 
-  <nav><a href="/login"><img id="logo" src="/assets/img/face.png" alt="face logo"/></a>
-    <div class="navlink"><a id="loginButton" href="/login">Login</a></div>
-    <div class="navlink"><a id="signupButton" href="/signup">Sign up</a></div>
-  </nav>
+  <div class="taskApp">
+    <div class="sidebar">
+      <nav>
+        <div class="navlink"><a id="loginButton" href="/login">Login</a></div>
+        <div class="navlink"><a id="signupButton" href="/signup">Sign up</a></div>
+      </nav>
+    </div>
   
-  <section id="content">
+    <section id="content">
 
-  </section>
+    </section>
+  </div>
 
   <div id="feedbackMessage" class='hidden'>
-    <img id="speech" src="/assets/img/speech.png" alt="speech box"/>
     <h3><span id="errorMessage"></span></h3>
-    <img id="task" src="assets/img/domo.png" alt="task"/>
   </div>
   <script src="/assets/loginBundle.js"></script>
 </body>

@@ -3,6 +3,9 @@ const React = require('react');
 const {useState, useEffect} = React;
 const {createRoot} = require('react-dom/client');
 
+var showOverdue = true;
+var showUpcoming = true;
+
 const handleTask = (e, onTaskAdded) => {
     e.preventDefault();
     helper.hideError();
@@ -33,6 +36,17 @@ const handleEditTask = (e, onTaskMoved) => {
     return false;
 }
 
+const handleSort = (e, onTaskSorted) => {
+    e.preventDefault();
+    helper.hideError();
+
+    showOverdue = e.target.querySelector('#showOverdue').checked;
+    showUpcoming = e.target.querySelector('#showUpcoming').checked;
+
+    helper.sortTaskReload(onTaskSorted);
+    return false;
+}
+
 const TaskForm = (props) => {
     return(
         <form id="taskForm"
@@ -51,6 +65,23 @@ const TaskForm = (props) => {
             <label htmlFor="done">Completed: </label>
             <input id="taskDone" type="checkbox" name="done" />
             <input className="makeTaskSubmit" type="submit" value="Make Task"/>
+        </form>
+    );
+};
+
+const SortForm = (props) => {
+    return(
+        <form id="sortForm"
+            onSubmit={(e) => handleSort(e,props.triggerReload)}
+            name="sortForm"
+            action="/sorter"
+            className="sortForm"
+        >
+            <label htmlFor="overdueShow">Show Overdue: </label>
+            <input id="showOverdue" type="checkbox" defaultChecked="true" name="overdueShow" />
+            <label htmlFor="upcomingShow">Show Upcoming: </label>
+            <input id="showUpcoming" type="checkbox" defaultChecked="true" name="upcomingShow" />
+            <input className="sortTaskSubmit" type="submit" value="Filter"/>
         </form>
     );
 };
@@ -83,8 +114,14 @@ const TaskList = (props) => {
 
     const taskNodes = tasks.map(task =>{
         console.log(task.createdDate);
+
+        var testTime = task.createdDate;
+
+        console.log();
+
+        var currentTime = Date.now();
         
-        if(task.done != "true"){
+        if((task.done != "true") && (((showOverdue) && (Date.parse(task.dueDate) <= currentTime)) || ((showUpcoming) && (Date.parse(task.dueDate) >= currentTime)))){
             return (
             <form key={task.createdDate}
             onSubmit={(e) => handleEditTask(e,props.triggerReload)}
@@ -114,12 +151,24 @@ const App = () => {
     const [reloadTasks, setReloadTasks] = useState(false);
 
     return (
-        <div>
-            <div id="makeTasks">
-                <TaskForm triggerReload={() => setReloadTasks(!reloadTasks)} />
+        <div class="taskApp">
+            <div class="sidebar">
+                <nav>
+                    <div class="navlink"><a href="/maker">Tasks</a></div>
+                    <div class="navlink"><a href="/complete">Complete</a></div>
+                    <div class="navlink"><a href="/settings">Settings</a></div>
+                    <div class="navlink"><a href="/logout">Log out</a></div>
+                </nav>
+                <div id="makeTasks">
+                    <TaskForm triggerReload={() => setReloadTasks(!reloadTasks)} />
+                </div>
             </div>
             <div id="tasks">
-                <TaskList tasks={[]} reloadTasks={reloadTasks} />
+                <TaskList tasks={[]} triggerReload={() => setReloadTasks(!reloadTasks)} />
+            </div>
+
+            <div id="sort">
+                <SortForm triggerReload={() => setReloadTasks(!reloadTasks)} />
             </div>
         </div>
     );

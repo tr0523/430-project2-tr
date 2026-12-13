@@ -62,6 +62,13 @@ const moveTask = async (url, data, handler) => {
 
 };
 
+const sortTaskReload = async (handler) => {
+  if(handler) {
+    handler();
+  }
+
+};
+
 const hideError = () => {
   document.getElementById('feedbackMessage').classList.add('hidden');
 };
@@ -71,4 +78,5 @@ module.exports = {
     sendPost,
     moveTask,
     hideError,
+    sortTaskReload,
 };
