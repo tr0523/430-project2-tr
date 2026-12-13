@@ -31,6 +31,20 @@ const handlePasswordChange = (e, onPasswordChange) => {
     return false;
 }
 
+const handlePlusMode = (e, onPlusChange) => {
+    e.preventDefault();
+    helper.hideError();
+
+    const plusStatus = e.target.querySelector('#plusActive').checked;
+
+
+    //Probably base this off of the move task code??
+    //checkpoint
+    helper.changePlusStatus(e.target.action, {plusStatus}, onPlusChange);
+    
+    return false;
+}
+
 const handleEditTask = (e, onPasswordChange) => {
     e.preventDefault();
     helper.hideError();
@@ -73,37 +87,47 @@ const PasswordChangeForm = (props) => {
     );
 };
 
-const SortForm = (props) => {
-    return(
-        <form id="sortForm"
-            onSubmit={(e) => handleSort(e,props.triggerReload)}
-            name="sortForm"
-            action="/sorter"
-            className="sortForm"
-        >
-            <label htmlFor="overdueShow">Show Overdue: </label>
-            <input id="showOverdue" type="checkbox" defaultChecked="true" name="overdueShow" />
-            <label htmlFor="upcomingShow">Show Upcoming: </label>
-            <input id="showUpcoming" type="checkbox" defaultChecked="true" name="upcomingShow" />
-            <input className="sortTaskSubmit" type="submit" value="Filter"/>
-        </form>
-    );
-};
 
 const PlusModeForm = (props) => {
+    const [account, setAccount] = useState(props.account);
+
+    useEffect(() => {
+        const loadAccountFromServer = async () => {
+            const response = await fetch('/getAccount');
+            const data = await response.json();
+            setAccount(data.account);
+        };
+        loadAccountFromServer();
+    }, [props.reloadTasks]);
         //Edit default checked to correspond to user status
         //checkpoint
-    return (
-        <form
-            onSubmit={(e) => handleEditTask(e,props.triggerReload)}
+
+    var isPlus = "off";
+    if(account.plusMode == true){
+        isPlus = "on";
+    }
+    console.log(account);
+
+    const plusForm = account.map(plusCheck =>{        
+          return (
+            <form 
+            onSubmit={(e) => handlePlusMode(e,props.triggerReload)}
             action="/changePlusStatus"
             method="POST"
             className="plusForm"
         >
             <label htmlFor="plusModeActive">Plus Mode (Paid): </label>
-            <input id="plusActive" type="checkbox" defaultChecked="false" name="plusModeActive" />
+            <input id="plusActive" type="checkbox" defaultChecked={plusCheck.plusMode} value={plusCheck.plusMode} name="plusModeActive" />
             <input className="plusModeSubmit" type="submit" value="Activate"/>
         </form>
+        );
+        
+    });
+
+    return(
+        <div className="plusCheckForm">
+            {plusForm}
+        </div>
     );
         
     
@@ -123,7 +147,7 @@ const Settings = () => {
             </div>
             <div id="tasks">
                 <PasswordChangeForm/>
-                <PlusModeForm/>
+                <PlusModeForm account={[]}/>
             </div>
         </div>
     );
