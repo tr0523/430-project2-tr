@@ -70,6 +70,33 @@ const sortTaskReload = async (handler) => {
 
 };
 
+const changePassword = async (url, data, handler) => {
+  const response = await fetch(url, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify(data),
+  });
+
+  const result = await response.json();
+  document.getElementById('feedbackMessage').classList.add('hidden');
+
+  if(result.redirect) {
+    window.location = result.redirect;
+  }
+
+  if(result.error) {
+    handleError(result.error);
+  }
+
+  if(handler) {
+    console.log("test3");
+    handler();
+  }
+
+};
+
 const hideError = () => {
   document.getElementById('feedbackMessage').classList.add('hidden');
 };
@@ -78,6 +105,7 @@ module.exports = {
     handleError,
     sendPost,
     moveTask,
+    changePassword,
     hideError,
     sortTaskReload,
 };

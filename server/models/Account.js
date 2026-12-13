@@ -6,6 +6,7 @@
 */
 const bcrypt = require('bcrypt');
 const mongoose = require('mongoose');
+const _ = require('underscore');
 
 /* When generating a password hash, bcrypt (and most other password hash
    functions) use a "salt". The salt is simply extra data that gets hashed
@@ -15,7 +16,6 @@ const mongoose = require('mongoose');
 */
 const saltRounds = 10;
 
-let AccountModel = {};
 
 /* Our schema defines the data we will store. A username (string of alphanumeric
    characters), a password (actually the hashed version of the password created
@@ -72,5 +72,5 @@ AccountSchema.statics.authenticate = async (username, password, callback) => {
   }
 };
 
-AccountModel = mongoose.model('Account', AccountSchema);
+const AccountModel = mongoose.model('Account', AccountSchema);
 module.exports = AccountModel;
