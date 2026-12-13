@@ -57,7 +57,8 @@ const moveTask = async (url, data, handler) => {
   }
 
   if(handler) {
-    handler(result);
+    console.log("test3");
+    handler();
   }
 
 };

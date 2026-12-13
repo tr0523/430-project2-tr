@@ -5,6 +5,7 @@ const {createRoot} = require('react-dom/client');
 
 var showOverdue = true;
 var showUpcoming = true;
+var reloadingFromServer = false;
 
 const handleTask = (e, onTaskAdded) => {
     e.preventDefault();
@@ -15,6 +16,7 @@ const handleTask = (e, onTaskAdded) => {
     const description = e.target.querySelector('#taskDescription').value;
     const done = e.target.querySelector('#taskDone').checked;
     console.log(done);
+    reloadingFromServer = true;
 
     if(!title || !dueDate || !description) {
         helper.handleError('All fields are required');
@@ -31,8 +33,10 @@ const handleEditTask = (e, onTaskMoved) => {
 
     const done = true;
     const createdDate = e.target.querySelector('.createdDate').innerHTML;
+    reloadingFromServer = true;
 
     helper.moveTask(e.target.action, {done,createdDate}, onTaskMoved);
+    
     return false;
 }
 
@@ -98,6 +102,18 @@ const TaskList = (props) => {
         loadTasksFromServer();
     }, [props.reloadTasks]);
 
+    const loadTasksFromServer = async () => {
+            const response = await fetch('/getTasks');
+            const data = await response.json();
+            setTasks(data.tasks);
+        };
+
+    if(reloadingFromServer){
+        loadTasksFromServer();
+        reloadingFromServer = false;
+    }
+    
+
     const test = tasks ?? "EMPTY";
     var taskListLength = 0;
     if(test != "EMPTY"){
@@ -113,14 +129,12 @@ const TaskList = (props) => {
     }
 
     const taskNodes = tasks.map(task =>{
-        console.log(task.createdDate);
-
-        var testTime = task.createdDate;
-
-        console.log();
-
         var currentTime = Date.now();
+        console.log(Date.parse(task.dueDate));
+        console.log("???????????????????");
         
+        //Found Date.parse() from https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/parse
+        //checkpoint
         if((task.done != "true") && (((showOverdue) && (Date.parse(task.dueDate) <= currentTime)) || ((showUpcoming) && (Date.parse(task.dueDate) >= currentTime)))){
             return (
             <form key={task.createdDate}
@@ -130,7 +144,7 @@ const TaskList = (props) => {
             className="task"
         >
             <h3 className="taskTitle" content={task.createdDate}>{task.title}</h3>
-            <h3 className="taskDueDate">{task.dueDate}</h3>
+            <h3 className="taskDueDate">{task.dueDate.substring(0,10)}</h3>
             <h3 className="taskDescription">{task.description}</h3>
             <h3 className="taskDone">Incomplete</h3>
             <input className="checkTaskSubmit" type="submit" value="Check"/>
@@ -149,7 +163,6 @@ const TaskList = (props) => {
 
 const App = () => {
     const [reloadTasks, setReloadTasks] = useState(false);
-
     return (
         <div class="taskApp">
             <div class="sidebar">
@@ -160,7 +173,7 @@ const App = () => {
                     <div class="navlink"><a href="/logout">Log out</a></div>
                 </nav>
                 <div id="makeTasks">
-                    <TaskForm triggerReload={() => setReloadTasks(!reloadTasks)} />
+                    <TaskForm triggerReload={() => {setReloadTasks(!reloadTasks); }} />
                 </div>
             </div>
             <div id="tasks">

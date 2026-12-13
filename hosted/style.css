@@ -19,8 +19,8 @@ html, body, .taskApp {
     height: min-content;
     min-width: fit-content;
     margin-top: 5%;
-    margin-left: 10%;
-    margin-right: 10%;
+    margin-left: 2%;
+    margin-right: 3%;
 }
 
 
@@ -31,9 +31,9 @@ nav {
     height: min-content;
     width: 50%;
     min-width: fit-content;
-    background-color: #55acee;
+    background-color: white;
     margin: 0 auto;
-    border: 2px solid #338acc;
+    border: 2px solid #91c7ed;
     border-bottom-right-radius: 4px;
     border-top-right-radius: 4px;
     border-bottom-left-radius: 4px;
@@ -51,27 +51,36 @@ nav:nth-child(1) {
     padding-top: 12px;
     
     margin: 0 auto;
-    color: white;
+    color: black;
+    font-size: 1.3em;
+    float: left;
+}
+
+#sortForm {
+    padding-top: 12px;
+    
+    margin: 0 auto;
+    color: black;
     font-size: 1.3em;
     float: left;
 }
 
 .navlink a, .navlink a:link, .navlink a:visited, .navlink a:hover, .navlink a:active {
-    color: white;
+    color: black;
     text-decoration: none;
     padding: 5px;
     border-radius: 4px;
-    background-color: #55acee;
+    background-color: white;
     transition: background-color 0.4s ease;
 }
 
 .navlink a:hover {
     transition: background-color 0.8s ease;
-    background-color: #66bdff;
+    background-color: white;
 }
 
 .taskForm {
-    border: 2px solid #338acc;
+    border: 2px solid #91c7ed;
     display:flex;
     flex-direction:column;
     height: fit-content;
@@ -79,12 +88,35 @@ nav:nth-child(1) {
     margin: 0 auto;
     margin-top:10px;
     padding:10px;
-    background-color: #55acee;
+    background-color: white;
     border-bottom-right-radius: 4px;
     border-top-right-radius: 4px;
     border-bottom-left-radius: 4px;
     border-top-left-radius: 4px;
     
+}
+
+#sortForm {
+    border: 2px solid #91c7ed;
+    display:flex;
+    flex-direction:column;
+    height: fit-content;
+    width: 100%;
+    margin: 0 auto;
+    margin-top:10px;
+    padding:10px;
+    background-color: white;
+    color: black;
+    border-bottom-right-radius: 4px;
+    border-top-right-radius: 4px;
+    border-bottom-left-radius: 4px;
+    border-top-left-radius: 4px;    
+}
+
+#sort{
+    margin-top: 5%;
+    margin-left: 2%;
+    margin-right: 2%;
 }
 
 .loginForm {
@@ -99,7 +131,7 @@ nav:nth-child(1) {
     margin-left: 10px;
     font-size: 1.2em;
     float: left;
-    color: white;
+    color: black;
     margin: 0 auto;
 }
 
@@ -127,19 +159,19 @@ nav:nth-child(1) {
     transition: background-color 0.4s ease;
     display: inline;
     width: 90px;
-    background-color: #55acee;
+    background-color: white;
     border-radius: 2px;
-    color: white;
+    color: black;
     text-decoration: none;
 }
 
 .makeTaskSubmit:link, .makeTaskSubmit:visited, .makeTaskSubmit:hover, .makeTaskSubmit:active {
-    color: white;
+    color: black;
 }
 
 .makeTaskSubmit:hover {
     transition: background-color 0.4s ease;
-    background-color: #338acc;
+    background-color: #91c7ed;
 }
 
 .mainForm {
@@ -170,21 +202,21 @@ nav:nth-child(1) {
     margin-top: 14px;
     font-size: 1.2em;
     width: 100px;
-    background-color: #55acee;
+    background-color: white;
     border-radius: 2px;
-    border-color: #66acee;
+    border-color: #91c7ed;
     padding: 3px 0px;
-    color: white;
+    color: black;
     text-decoration: none;
 }
 
 .formSubmit:link, .formSubmit:visited, .formSubmit:hover, .formSubmit:active {
-    color: white;
+    color: black;
 }
 
 .formSubmit:hover {
     transition: background-color 0.4s ease;
-    background-color: #338acc;
+    background-color: #91c7ed;
 }
 
 #user, #pass, #pass2 {
@@ -195,8 +227,8 @@ nav:nth-child(1) {
 }
 
 #user:focus, #pass:focus, #pass2:focus {
-    outline: none;
-    box-shadow: 0px 0px 1px 1px #55acee;
+    
+    box-shadow: 0px 0px 1px 1px #bbe1ff;
 }
 
 .hidden {
@@ -240,18 +272,19 @@ nav:nth-child(1) {
 }
 
 #tasks {
-    width: 40%;
+    width: 60%;
     min-width: 400px;
-    border: 2px solid #55acee;
+    border: 2px solid #91c7ed;
     border-radius: 4px;
-    margin: 0 auto;
+    margin: 0;
     margin-top: 100px;
+    overflow-x: hidden;
 }
 
 #content {
     width: 40%;
     min-width: 400px;
-    border: 2px solid #55acee;
+    border: 2px solid #91c7ed;
     border-radius: 4px;
     margin: 0 auto;
     margin-top: 100px;
@@ -263,19 +296,18 @@ nav:nth-child(1) {
     margin: 0 auto;
     margin-top: 2px;
     margin-bottom: 2px;
-    border: 2px solid #55acee;
+    border: 2px solid #91c7ed;
     border-radius: 4px;
-    background-color: #55acee;
+    background-color: white;
     padding: 10px;
     min-height:60px;
-    overflow: hidden;
+    max-height: 120px;
 }
 
 .task:hover {
     transition: border-color 0.2s ease-out;
-    border-color: rgba(255,255,255, 0.8);
+    border-color: #5295c5;
     transition: background-color 2.6s ease-out;
-    background-color: #66bfff;
 }
 
 h3.emptyTaskList {
@@ -286,18 +318,23 @@ h3.emptyTaskList {
     margin-top: 18px;
 }
 
+#tasks {
+    overflow-x: hidden;
+}
+
 h3.taskTitle {
     float:none;
-    width: 200px;
+    width: min-content;
     font-weight: bold;
-    padding-left: 65px;
+    padding-left: 20px;
+    padding-right: 30px;
     font-size: 1.5em;
 }
 
 h3.taskDueDate {
     float:none;
     text-align: left;
-    width: 100px;
+    width: fit-content;
     font-weight: bold;
     padding-right: 40px;
     font-size: 1.5em;
@@ -306,8 +343,9 @@ h3.taskDueDate {
 h3.taskDescription {
     float:none;
     text-align: left;
-    width: 100px;
+    width: 100%;
     font-weight: bold;
+    overflow: scroll;
     padding-right: 60px;
     font-size: 1.5em;
 }
@@ -319,6 +357,13 @@ h3.taskDone {
     font-weight: bold;
     padding-right: 60px;
     font-size: 1.5em;
+    margin:auto;
+}
+
+.checkTaskSubmit{
+    height: fit-content;
+    padding: 1%;
+    margin:auto;
 }
 
 .task:first-child {
