@@ -15,7 +15,6 @@ const handleTask = (e, onTaskAdded) => {
     const dueDate = e.target.querySelector('#taskDueDate').value;
     const description = e.target.querySelector('#taskDescription').value;
     const done = e.target.querySelector('#taskDone').checked;
-    console.log(done);
     reloadingFromServer = true;
 
     if(!title || !dueDate || !description) {
@@ -132,8 +131,6 @@ const TaskList = (props) => {
 
     const taskNodes = tasks.map(task =>{
         var currentTime = Date.now();
-        console.log(Date.parse(task.dueDate));
-        console.log("???????????????????");
         
         //Found Date.parse() from https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/parse
         //checkpoint
@@ -181,8 +178,6 @@ const ColorCheck = (props) => {
             var page = document.querySelector(':root');
             var newColor = accountCheck.detailColor;
             page.style.setProperty('--accent-color', newColor);
-            console.log(page)
-            console.log(accountCheck);
     });
     
     const placeholder = account.map(accountCheck =>{    
@@ -229,7 +224,6 @@ const App = () => {
 const init = () => {
     const root = createRoot(document.getElementById('app'));
     root.render(<App />);
-    helper.colorChanger();
 };
 
 window.onload = init;

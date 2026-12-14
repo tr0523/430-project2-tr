@@ -37,7 +37,7 @@ const getTasks = async (req,res) => {
         const query = {owner: req.session.account._id};
         const docs = await Task.find(query).select('title dueDate description done createdDate').lean().exec();
         
-        return res.json({tasks: docs});
+        return res.status(200).json({tasks: docs});
     } catch(err){
         console.log(err);
         return res.status(500).json({error: 'Error retrieving tasks!'});

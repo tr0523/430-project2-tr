@@ -57,7 +57,6 @@ const moveTask = async (url, data, handler) => {
   }
 
   if(handler) {
-    console.log("test3");
     handler();
   }
 
@@ -91,7 +90,6 @@ const changePassword = async (url, data, handler) => {
   }
 
   if(handler) {
-    console.log("test3");
     handler();
   }
 
@@ -119,7 +117,6 @@ const changePlusStatus = async (url, data, handler) => {
   }
 
   if(handler) {
-    console.log("test3");
     handler();
   }
 
@@ -147,42 +144,11 @@ const changeDetailColor = async (url, data, handler) => {
   }
 
   if(handler) {
-    console.log("test3");
     handler();
   }
 
 };
 
-
-//changeDetailColor
-const colorChanger = async () => {
-  const response = await fetch('/getColor', {
-    method: 'GET',
-    headers: {
-      'Content-Type': 'application/json',
-    },
-  });
-
-  const result = await response.json();
-  document.getElementById('feedbackMessage').classList.add('hidden');
-
-  //Learned how to change css variables from javascript files here: https://www.w3schools.com/css/css3_variables_javascript.asp
-  //checkpoint
-  console.log(result);
-
-  var page = document.querySelector(':root');
-  //var newColor = account.detailColor;
-  page.style.setProperty('--accent-color', result);
-
-
-  if(result.redirect) {
-    window.location = result.redirect;
-  }
-
-  if(result.error) {
-    handleError(result.error);
-  }
-};
 
 const hideError = () => {
   document.getElementById('feedbackMessage').classList.add('hidden');
@@ -197,5 +163,4 @@ module.exports = {
     changeDetailColor,
     hideError,
     sortTaskReload,
-    colorChanger,
 };

@@ -204,8 +204,6 @@ const ColorCheck = (props) => {
             var page = document.querySelector(':root');
             var newColor = accountCheck.detailColor;
             page.style.setProperty('--accent-color', newColor);
-            console.log(page)
-            console.log(accountCheck);
     });
     
     const placeholder = account.map(accountCheck =>{    

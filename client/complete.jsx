@@ -1,5 +1,3 @@
-import { forEach } from 'underscore';
-
 const helper = require('./helper.js');
 
 const React = require('react');
@@ -89,7 +87,6 @@ const TaskList = (props) => {
 
     const taskNodes = tasks.map(task =>{
         var currentTime = Date.now();
-        console.log(Date.parse(task.dueDate));
         
         //Found Date.parse() from https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/parse
         //checkpoint
@@ -104,7 +101,7 @@ const TaskList = (props) => {
             <h3 className="taskTitle" content={task.createdDate}>{task.title}</h3>
             <h3 className="taskDueDate">{task.dueDate.substring(0,10)}</h3>
             <h3 className="taskDescription">{task.description}</h3>
-            <h3 className="taskDone">Incomplete</h3>
+            <h3 className="taskDone">Complete</h3>
             <input className="checkTaskSubmit" type="submit" value="Check"/>
             <h3 className="createdDate" value={task.createdDate}>{task.createdDate}</h3>
         </form>
@@ -133,12 +130,10 @@ const ColorCheck = (props) => {
 
     account.map(accountCheck =>{
         //Learned how to change css variables from javascript files here: https://www.w3schools.com/css/css3_variables_javascript.asp
-            //checkpoint
-            var page = document.querySelector(':root');
-            var newColor = accountCheck.detailColor;
-            page.style.setProperty('--accent-color', newColor);
-            console.log(page)
-            console.log(accountCheck);
+        //checkpoint
+        var page = document.querySelector(':root');
+        var newColor = accountCheck.detailColor;
+        page.style.setProperty('--accent-color', newColor);
     });
     
     const placeholder = account.map(accountCheck =>{    

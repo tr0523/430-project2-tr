@@ -2,12 +2,12 @@ const models = require('../models');
 const Account = models.Account;
 
 const loginPage = (req,res) => {
-    return res.render('login');
+    return res.status(200).render('login');
 };
 
 const logout = (req,res) => {
     req.session.destroy();
-    return res.redirect('/');
+    return res.status(200).redirect('/');
 };
 
 const login = (req,res) => {
@@ -25,7 +25,7 @@ const login = (req,res) => {
 
         req.session.account = Account.toAPI(account);
 
-        return res.json({redirect: '/maker'});
+        return res.status(200).json({redirect: '/maker'});
     });
 };
 
@@ -47,7 +47,7 @@ const signup = async (req,res) => {
     const newAccount = new Account({username, password:hash});
     await newAccount.save();
     req.session.account = Account.toAPI(newAccount);
-    return res.json({redirect: '/maker'});
+    return res.status(201).json({redirect: '/maker'});
   } catch(err){
     console.log(err);
     if(err.code === 11000){

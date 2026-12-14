@@ -2,27 +2,21 @@ const models = require('../models');
 const Account = models.Account;
 
 const settingsPage = (req,res) => {
-    return res.render('settings');
-};
-
-const settings = (req,res) => {
-    return res.status(404).json({error: 'Page not found!'});
+    return res.status(200).render('settings');
 };
 
 const passwordChange = async (req,res) => { 
     const newPassword = req.body.pass;
-    
 
     try{
         const hash = await Account.generateHash(newPassword);
 
-        const target = req.session.account.password;
         const query = {username: req.session.account.username};
 
-        const docs = await Account.find(query).findOneAndUpdate(query,{password:`${hash}`});
+        await Account.find(query).findOneAndUpdate(query,{password:`${hash}`});
 
 
-        return res.json({redirect: '/settings'});
+        return res.status(200).json({redirect: '/settings'});
     } catch(err){
         console.log(err);
         return res.status(500).json({error: 'An error occurred changing the password!'});
@@ -31,14 +25,12 @@ const passwordChange = async (req,res) => {
 
 const plusStatusChange = async (req,res) => { 
     const newStatus = req.body.plusStatus;
-    
 
     try{
         const query = {username: req.session.account.username};
-        const docs = await Account.find(query).findOneAndUpdate(query,{plusMode:`${newStatus}`});
+        await Account.find(query).findOneAndUpdate(query,{plusMode:`${newStatus}`});
 
-
-        return res.json({redirect: '/settings'});
+        return res.status(200).json({redirect: '/settings'});
     } catch(err){
         console.log(err);
         return res.status(500).json({error: 'An error occurred changing the plus status!'});
@@ -48,14 +40,12 @@ const plusStatusChange = async (req,res) => {
 //colorDetailsChange
 const colorDetailsChange = async (req,res) => { 
     const newColor = req.body.newColor;
-    
 
     try{
         const query = {username: req.session.account.username};
-        const docs = await Account.find(query).findOneAndUpdate(query,{detailColor:`${newColor}`});
+        await Account.find(query).findOneAndUpdate(query,{detailColor:`${newColor}`});
 
-
-        return res.json({redirect: '/settings'});
+        return res.status(200).json({redirect: '/settings'});
     } catch(err){
         console.log(err);
         return res.status(500).json({error: 'An error occurred changing the color!'});
@@ -68,7 +58,7 @@ const getAccount = async (req,res) => {
         const docs = await Account.find(query).lean().exec();
         console.log(docs);
         
-        return res.json({account: docs});
+        return res.status(200).json({account: docs});
     } catch(err){
         console.log(err);
         return res.status(500).json({error: 'Error retrieving tasks!'});
@@ -79,9 +69,8 @@ const getColor = async (req,res) => {
     try{
         const query = {username: req.session.account.username};
         const account = await Account.find(query).lean().exec();
-        console.log(account.detailColor);
         
-        return res.json({color: account.detailColor});
+        return res.status(200).json({color: account.detailColor});
     } catch(err){
         console.log(err);
         return res.status(500).json({error: 'Error retrieving tasks!'});
@@ -89,7 +78,6 @@ const getColor = async (req,res) => {
 };
 
 module.exports = {
-    settings,
     settingsPage,
     passwordChange,
     plusStatusChange,

@@ -2,7 +2,7 @@ const models = require('../models');
 const Task = models.Task;
 
 const completePage = async (req,res) => {
-    return res.render('complete');
+    return res.status(200).render('complete');
 };
 
 const getTasks = async (req,res) => {
