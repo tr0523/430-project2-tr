@@ -51,10 +51,6 @@ const moveTasks = async (req,res) => {
     }
 
     const target = taskData.done;
-    var start = false;
-    if(taskData.done == false){
-        //start = true;
-    }
 
     try{
         const query = {owner: req.session.account._id, createdDate: taskData.createdDate};
