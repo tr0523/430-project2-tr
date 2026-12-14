@@ -41,7 +41,24 @@ const plusStatusChange = async (req,res) => {
         return res.json({redirect: '/settings'});
     } catch(err){
         console.log(err);
-        return res.status(500).json({error: 'An error occurred changing the password!'});
+        return res.status(500).json({error: 'An error occurred changing the plus status!'});
+    }
+};
+
+//colorDetailsChange
+const colorDetailsChange = async (req,res) => { 
+    const newColor = req.body.newColor;
+    
+
+    try{
+        const query = {username: req.session.account.username};
+        const docs = await Account.find(query).findOneAndUpdate(query,{detailColor:`${newColor}`});
+
+
+        return res.json({redirect: '/settings'});
+    } catch(err){
+        console.log(err);
+        return res.status(500).json({error: 'An error occurred changing the color!'});
     }
 };
 
@@ -58,10 +75,25 @@ const getAccount = async (req,res) => {
     }
 };
 
+const getColor = async (req,res) => {
+    try{
+        const query = {username: req.session.account.username};
+        const account = await Account.find(query).lean().exec();
+        console.log(account.detailColor);
+        
+        return res.json({color: account.detailColor});
+    } catch(err){
+        console.log(err);
+        return res.status(500).json({error: 'Error retrieving tasks!'});
+    }
+};
+
 module.exports = {
     settings,
     settingsPage,
     passwordChange,
     plusStatusChange,
-    getAccount
+    colorDetailsChange,
+    getAccount,
+    getColor
 };

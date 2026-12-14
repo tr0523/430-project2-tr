@@ -45,7 +45,7 @@ const SortForm = (props) => {
             <input id="showOverdue" type="checkbox" defaultChecked="true" name="overdueShow" />
             <label htmlFor="upcomingShow">Show Upcoming: </label>
             <input id="showUpcoming" type="checkbox" defaultChecked="true" name="upcomingShow" />
-            <input className="sortTaskSubmit" type="submit" value="Filter"/>
+            <input className="sortTaskSubmit" id="formSubmit" type="submit" value="Filter"/>
         </form>
     );
 };
@@ -119,6 +119,41 @@ const TaskList = (props) => {
     );
 };
 
+const ColorCheck = (props) => {
+    const [account, setAccount] = useState(props.account);
+
+    useEffect(() => {
+        const loadAccountFromServer = async () => {
+            const response = await fetch('/getAccount');
+            const data = await response.json();
+            setAccount(data.account);
+        };
+        loadAccountFromServer();
+    }, [props.reloadTasks]);
+
+    account.map(accountCheck =>{
+        //Learned how to change css variables from javascript files here: https://www.w3schools.com/css/css3_variables_javascript.asp
+            //checkpoint
+            var page = document.querySelector(':root');
+            var newColor = accountCheck.detailColor;
+            page.style.setProperty('--accent-color', newColor);
+            console.log(page)
+            console.log(accountCheck);
+    });
+    
+    const placeholder = account.map(accountCheck =>{    
+        return (
+            <p></p>
+            );
+     });
+
+    return(
+        <div className="colorCheckPlaceholder">
+            {placeholder}
+        </div>
+    );
+};
+
 const CompletePage = () => {
     const [reloadTasks, setReloadTasks] = useState(false);
 
@@ -130,6 +165,7 @@ const CompletePage = () => {
                     <div class="navlink"><a href="/complete">Complete</a></div>
                     <div class="navlink"><a href="/settings">Settings</a></div>
                     <div class="navlink"><a href="/logout">Log out</a></div>
+                    <ColorCheck account={[]} />
                 </nav>
             </div>
             <div id="tasks">
@@ -137,6 +173,7 @@ const CompletePage = () => {
             </div>
             <div id="sort">
                 <SortForm triggerReload={() => setReloadTasks(!reloadTasks)} />
+                <ColorCheck account={[]} />
             </div>
         </div>
     );

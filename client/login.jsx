@@ -40,6 +40,14 @@ const handleSignup = (e) => {
     return false;
 }
 
+const colorCheck = () => {
+    //Learned how to change css variables from javascript files here: https://www.w3schools.com/css/css3_variables_javascript.asp
+    //checkpoint
+    var page = document.querySelector(':root');
+    var newColor = "#bbe1ff";
+    page.style.setProperty('--accent-color', newColor);
+};
+
 const LoginWindow = (props) => {
     return (
         <form id="loginForm"
@@ -54,6 +62,7 @@ const LoginWindow = (props) => {
             <label htmlFor="pass">Password: </label>
             <input id="pass" type="password" name="pass" placeholder="password" />
             <input className="formSubmit" type="submit" value="Sign in"/>
+            
         </form>
     );
 };
@@ -74,6 +83,7 @@ const SignupWindow = (props) => {
             <label htmlFor="pass">Password: </label>
             <input id="pass2" type="password" name="pass2" placeholder="retype password" />
             <input className="formSubmit" type="submit" value="Sign up"/>
+            
         </form>
     );
 };
@@ -83,6 +93,7 @@ const init = () => {
     const signupButton = document.getElementById('signupButton');
 
     const root = createRoot(document.getElementById('content'));
+    colorCheck();
     
     loginButton.addEventListener('click', (e) => {
         e.preventDefault();

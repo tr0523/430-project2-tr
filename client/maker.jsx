@@ -52,6 +52,8 @@ const handleSort = (e, onTaskSorted) => {
 }
 
 const TaskForm = (props) => {
+
+
     return(
         <form id="taskForm"
             onSubmit={(e) => handleTask(e,props.triggerReload)}
@@ -68,7 +70,7 @@ const TaskForm = (props) => {
             <input id="taskDueDate" type="date" min="0" name="dueDate" />
             <label htmlFor="done">Completed: </label>
             <input id="taskDone" type="checkbox" name="done" />
-            <input className="makeTaskSubmit" type="submit" value="Make Task"/>
+            <input className="makeTaskSubmit" id="formSubmit" type="submit" value="Make Task"/>
         </form>
     );
 };
@@ -85,7 +87,7 @@ const SortForm = (props) => {
             <input id="showOverdue" type="checkbox" defaultChecked="true" name="overdueShow" />
             <label htmlFor="upcomingShow">Show Upcoming: </label>
             <input id="showUpcoming" type="checkbox" defaultChecked="true" name="upcomingShow" />
-            <input className="sortTaskSubmit" type="submit" value="Filter"/>
+            <input className="sortTaskSubmit" id="formSubmit" type="submit" value="Filter"/>
         </form>
     );
 };
@@ -161,6 +163,41 @@ const TaskList = (props) => {
     );
 };
 
+const ColorCheck = (props) => {
+    const [account, setAccount] = useState(props.account);
+
+    useEffect(() => {
+        const loadAccountFromServer = async () => {
+            const response = await fetch('/getAccount');
+            const data = await response.json();
+            setAccount(data.account);
+        };
+        loadAccountFromServer();
+    }, [props.reloadTasks]);
+
+    account.map(accountCheck =>{
+        //Learned how to change css variables from javascript files here: https://www.w3schools.com/css/css3_variables_javascript.asp
+            //checkpoint
+            var page = document.querySelector(':root');
+            var newColor = accountCheck.detailColor;
+            page.style.setProperty('--accent-color', newColor);
+            console.log(page)
+            console.log(accountCheck);
+    });
+    
+    const placeholder = account.map(accountCheck =>{    
+        return (
+            <p></p>
+            );
+     });
+
+    return(
+        <div className="colorCheckPlaceholder">
+            {placeholder}
+        </div>
+    );
+};
+
 const App = () => {
     const [reloadTasks, setReloadTasks] = useState(false);
     return (
@@ -171,6 +208,7 @@ const App = () => {
                     <div class="navlink"><a href="/complete">Complete</a></div>
                     <div class="navlink"><a href="/settings">Settings</a></div>
                     <div class="navlink"><a href="/logout">Log out</a></div>
+                    <ColorCheck account={[]} />
                 </nav>
                 <div id="makeTasks">
                     <TaskForm triggerReload={() => {setReloadTasks(!reloadTasks); }} />
@@ -182,6 +220,7 @@ const App = () => {
 
             <div id="sort">
                 <SortForm triggerReload={() => setReloadTasks(!reloadTasks)} />
+                <ColorCheck account={[]} />
             </div>
         </div>
     );
@@ -190,6 +229,7 @@ const App = () => {
 const init = () => {
     const root = createRoot(document.getElementById('app'));
     root.render(<App />);
+    helper.colorChanger();
 };
 
 window.onload = init;

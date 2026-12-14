@@ -1,9 +1,13 @@
+
 html, body, .taskApp {
     height: 100%;
     width: 100%;
     margin: 0;
     padding: 0;
     overflow-x: hidden;
+    font-family:Verdana, Geneva, Tahoma, sans-serif;
+    /*Got a reminder of how to use css variables from here: https://www.joshwcomeau.com/css/css-variables-for-react-devs/*/
+    /*checkpoint*/
 }
 
 .taskApp {
@@ -33,7 +37,7 @@ nav {
     min-width: fit-content;
     background-color: white;
     margin: 0 auto;
-    border: 2px solid #91c7ed;
+    border: 2px solid var(--accent-color);
     border-bottom-right-radius: 4px;
     border-top-right-radius: 4px;
     border-bottom-left-radius: 4px;
@@ -79,8 +83,8 @@ nav:nth-child(1) {
     background-color: white;
 }
 
-.taskForm {
-    border: 2px solid #91c7ed;
+.taskForm{
+    border: 2px solid var(--accent-color);
     display:flex;
     flex-direction:column;
     height: fit-content;
@@ -97,7 +101,7 @@ nav:nth-child(1) {
 }
 
 #sortForm {
-    border: 2px solid #91c7ed;
+    border: 2px solid var(--accent-color);
     display:flex;
     flex-direction:column;
     height: fit-content;
@@ -113,6 +117,39 @@ nav:nth-child(1) {
     border-top-left-radius: 4px;    
 }
 
+#passwordForm, .plusForm, .colorChangeForm {
+    border: 2px solid var(--accent-color);
+    display:flex;
+    flex-direction:column;
+    height: fit-content;
+    width: 50%;
+    margin: 0 auto;
+    margin-top:10px;
+    padding:10px;
+    background-color: white;
+    border-bottom-right-radius: 4px;
+    border-top-right-radius: 4px;
+    border-bottom-left-radius: 4px;
+    border-top-left-radius: 4px;
+    
+}
+
+.colorSwitchForm {
+    display:flex;
+    flex-direction:column;
+    height: fit-content;
+    width: 50%;
+    margin: 0 auto;
+    margin-top:10px;
+    padding:10px;
+    background-color: white;
+    border-bottom-right-radius: 4px;
+    border-top-right-radius: 4px;
+    border-bottom-left-radius: 4px;
+    border-top-left-radius: 4px;
+    
+}
+
 #sort{
     margin-top: 5%;
     margin-left: 2%;
@@ -125,7 +162,7 @@ nav:nth-child(1) {
 }
 
 
-.taskForm label {
+.taskForm label, #passwordForm label, .plusForm label, .colorSwitchForm label {
     display: inline-block;
     width: fit-content;
     margin-left: 10px;
@@ -135,7 +172,7 @@ nav:nth-child(1) {
     margin: 0 auto;
 }
 
-.taskForm input {
+.taskForm input, #passwordForm input, .plusForm input, .colorSwitchForm input{
     margin: 0 auto;
     margin-bottom: 10px;
 }
@@ -143,6 +180,10 @@ nav:nth-child(1) {
 .taskForm input[type=text] {
     float:left;
     width: 50%;
+}
+
+#submitPasswordChange, #plusModeSubmit, #colorChangeSubmit{
+    width: fit-content;
 }
 
 #taskDescription {
@@ -171,7 +212,7 @@ nav:nth-child(1) {
 
 .makeTaskSubmit:hover {
     transition: background-color 0.4s ease;
-    background-color: #91c7ed;
+    background-color: var(--accent-color);
 }
 
 .mainForm {
@@ -194,7 +235,7 @@ nav:nth-child(1) {
     font-size: 1.2em;
 }
 
-.formSubmit {
+.formSubmit, #formSubmit {
     transition: background-color 0.4s ease;
     display: block;
     text-align: center;
@@ -204,7 +245,7 @@ nav:nth-child(1) {
     width: 100px;
     background-color: white;
     border-radius: 2px;
-    border-color: #91c7ed;
+    border-color: var(--accent-color);
     padding: 3px 0px;
     color: black;
     text-decoration: none;
@@ -216,7 +257,7 @@ nav:nth-child(1) {
 
 .formSubmit:hover {
     transition: background-color 0.4s ease;
-    background-color: #91c7ed;
+    background-color: var(--accent-color);
 }
 
 #user, #pass, #pass2 {
@@ -228,7 +269,7 @@ nav:nth-child(1) {
 
 #user:focus, #pass:focus, #pass2:focus {
     
-    box-shadow: 0px 0px 1px 1px #bbe1ff;
+    box-shadow: 0px 0px 1px 1px var(--accent-color);
 }
 
 .hidden {
@@ -274,7 +315,7 @@ nav:nth-child(1) {
 #tasks {
     width: 60%;
     min-width: 400px;
-    border: 2px solid #91c7ed;
+    border: 2px solid var(--accent-color);
     border-radius: 4px;
     margin: 0;
     margin-top: 100px;
@@ -284,7 +325,7 @@ nav:nth-child(1) {
 #content {
     width: 40%;
     min-width: 400px;
-    border: 2px solid #91c7ed;
+    border: 2px solid var(--accent-color);
     border-radius: 4px;
     margin: 0 auto;
     margin-top: 100px;
@@ -296,7 +337,7 @@ nav:nth-child(1) {
     margin: 0 auto;
     margin-top: 2px;
     margin-bottom: 2px;
-    border: 2px solid #91c7ed;
+    border: 2px solid var(--accent-color);
     border-radius: 4px;
     background-color: white;
     padding: 10px;
@@ -306,7 +347,7 @@ nav:nth-child(1) {
 
 .task:hover {
     transition: border-color 0.2s ease-out;
-    border-color: #5295c5;
+    border-color: black;
     transition: background-color 2.6s ease-out;
 }
 

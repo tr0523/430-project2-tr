@@ -3,8 +3,6 @@ const React = require('react');
 const {useState, useEffect} = React;
 const {createRoot} = require('react-dom/client');
 
-var showOverdue = true;
-var showUpcoming = true;
 var reloadingFromServer = false;
 
 const handlePasswordChange = (e, onPasswordChange) => {
@@ -41,6 +39,18 @@ const handlePlusMode = (e, onPlusChange) => {
     //Probably base this off of the move task code??
     //checkpoint
     helper.changePlusStatus(e.target.action, {plusStatus}, onPlusChange);
+    
+    return false;
+}
+
+//handleColorChange
+const handleColorChange = (e, onColorChange) => {
+    e.preventDefault();
+    helper.hideError();
+
+    const newColor = e.target.querySelector('#detailColor').value;
+
+    helper.changeDetailColor(e.target.action, {newColor}, onColorChange);
     
     return false;
 }
@@ -82,7 +92,7 @@ const PasswordChangeForm = (props) => {
             <input id="pass" type="password" name="pass" placeholder="password" />
             <label htmlFor="pass">New Password: </label>
             <input id="pass2" type="password" name="pass2" placeholder="retype password" />
-            <input className="formSubmit" type="submit" value="Change Password"/>
+            <input className="formSubmit" id="submitPasswordChange" type="submit" value="Change Password"/>
         </form>
     );
 };
@@ -102,12 +112,6 @@ const PlusModeForm = (props) => {
         //Edit default checked to correspond to user status
         //checkpoint
 
-    var isPlus = "off";
-    if(account.plusMode == true){
-        isPlus = "on";
-    }
-    console.log(account);
-
     const plusForm = account.map(plusCheck =>{        
           return (
             <form 
@@ -118,7 +122,7 @@ const PlusModeForm = (props) => {
         >
             <label htmlFor="plusModeActive">Plus Mode (Paid): </label>
             <input id="plusActive" type="checkbox" defaultChecked={plusCheck.plusMode} value={plusCheck.plusMode} name="plusModeActive" />
-            <input className="plusModeSubmit" type="submit" value="Activate"/>
+            <input class="formSubmit" id="plusModeSubmit" type="submit" value="Activate"/>
         </form>
         );
         
@@ -133,6 +137,90 @@ const PlusModeForm = (props) => {
     
 };
 
+
+const ColorSwapForm = (props) => {
+    const [account, setAccount] = useState(props.account);
+
+    useEffect(() => {
+        const loadAccountFromServer = async () => {
+            const response = await fetch('/getAccount');
+            const data = await response.json();
+            setAccount(data.account);
+        };
+        loadAccountFromServer();
+    }, [props.reloadTasks]);
+
+    //found the color input here: https://www.w3schools.com/html/html_form_input_types.asp
+    //checkpoint
+    const colorForm = account.map(accountCheck =>{    
+        if(accountCheck.plusMode){
+            
+
+            return (
+            <form 
+                onSubmit={(e) => handleColorChange(e,props.triggerReload)}
+                action="/changeColor"
+                method="POST"
+                className="colorSwitchForm"
+            >
+                <p>Current Accent Color: {accountCheck.detailColor}</p>
+                <label htmlFor="detailColor">New Accent Color: </label>
+                <input id="detailColor" type="color" name="accentColor"/>
+                <input class="formSubmit" id="colorChangeSubmit" type="submit" value="Swap Color"/>
+            </form>
+            );
+        } else{
+            return (
+                <h3 className="colorSwitchForm" id="colorSwitchFormInactive">Color Customization can be unlocked with Plus Mode!</h3>
+            );
+        }
+        
+    });
+
+    return(
+        <div className="colorChangeForm">
+            {colorForm}
+        </div>
+    );
+        
+    
+};
+
+const ColorCheck = (props) => {
+    const [account, setAccount] = useState(props.account);
+
+    useEffect(() => {
+        const loadAccountFromServer = async () => {
+            const response = await fetch('/getAccount');
+            const data = await response.json();
+            setAccount(data.account);
+        };
+        loadAccountFromServer();
+    }, [props.reloadTasks]);
+
+    account.map(accountCheck =>{
+        //Learned how to change css variables from javascript files here: https://www.w3schools.com/css/css3_variables_javascript.asp
+            //checkpoint
+            var page = document.querySelector(':root');
+            var newColor = accountCheck.detailColor;
+            page.style.setProperty('--accent-color', newColor);
+            console.log(page)
+            console.log(accountCheck);
+    });
+    
+    const placeholder = account.map(accountCheck =>{    
+        return (
+            <p></p>
+            );
+     });
+
+    return(
+        <div className="colorCheckPlaceholder">
+            {placeholder}
+        </div>
+    );
+};
+
 const Settings = () => {
 
     return (
@@ -143,11 +231,13 @@ const Settings = () => {
                     <div class="navlink"><a href="/complete">Complete</a></div>
                     <div class="navlink"><a href="/settings">Settings</a></div>
                     <div class="navlink"><a href="/logout">Log out</a></div>
+                    <ColorCheck account={[]} />
                 </nav>
             </div>
             <div id="tasks">
                 <PasswordChangeForm/>
                 <PlusModeForm account={[]}/>
+                <ColorSwapForm account={[]}/>
             </div>
         </div>
     );

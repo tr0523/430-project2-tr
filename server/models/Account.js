@@ -41,6 +41,10 @@ const AccountSchema = new mongoose.Schema({
     type: Boolean,
     default: false,
   },
+  detailColor: {
+    type: String,
+    default: "#bbe1ff",
+  },
 });
 
 // Converts a doc to something we can store in redis later on.

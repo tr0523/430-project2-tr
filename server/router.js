@@ -22,6 +22,8 @@ const router = (app) => {
     app.post('/changePassword', mid.requiresLogin, controllers.Settings.passwordChange);
     app.post('/changePlusStatus', mid.requiresLogin, controllers.Settings.plusStatusChange);
     app.get('/getAccount', mid.requiresLogin, controllers.Settings.getAccount);
+    app.post('/changeColor', mid.requiresLogin, controllers.Settings.colorDetailsChange);
+    app.get('/getColor', mid.requiresLogin, controllers.Settings.getColor);
 
     app.get('/', mid.requiresSecure, mid.requiresLogout, controllers.Account.loginPage);
 
