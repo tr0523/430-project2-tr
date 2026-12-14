@@ -133,7 +133,7 @@ const ColorSwapForm = (props) => {
         loadAccountFromServer();
     }, [props.reloadTasks]);
 
-    //found the color input here: https://www.w3schools.com/html/html_form_input_types.asp
+    //Found the color input here: https://www.w3schools.com/html/html_form_input_types.asp
     //checkpoint
     const colorForm = account.map(accountCheck =>{    
         if(accountCheck.plusMode){
