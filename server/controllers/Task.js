@@ -1,10 +1,13 @@
 const models = require('../models');
 const Task = models.Task;
 
+//Retrieves the page of incomplete tasks
 const makerPage = async (req,res) => {
     return res.render('app');
 };
 
+//Checks if the user has input a title, a due date, and a description,
+//and creates and uploads a new task
 const makeTasks = async (req,res) => { 
 
     if(!req.body.title || !req.body.dueDate || !req.body.description){
@@ -32,6 +35,7 @@ const makeTasks = async (req,res) => {
     }
 };
 
+//Retrieves the user's tasks
 const getTasks = async (req,res) => {
     try{
         const query = {owner: req.session.account._id};
@@ -44,6 +48,7 @@ const getTasks = async (req,res) => {
     }
 };
 
+//Updates the completion status of a task
 const moveTasks = async (req,res) => { 
     const taskData = {
         done : req.body.done,

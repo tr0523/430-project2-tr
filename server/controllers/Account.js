@@ -1,15 +1,20 @@
 const models = require('../models');
 const Account = models.Account;
 
+//Renders the login page
 const loginPage = (req,res) => {
     return res.status(200).render('login');
 };
 
+//Logs the user out and redirects them to the login page
 const logout = (req,res) => {
     req.session.destroy();
     return res.status(200).redirect('/');
 };
 
+//Checks if the user has input both a username and a password,
+//authenticates their input, creates an session, and redirects
+//them to the incomplete task page
 const login = (req,res) => {
     const username = `${req.body.username}`;
     const pass = `${req.body.pass}`;
@@ -29,6 +34,9 @@ const login = (req,res) => {
     });
 };
 
+//Checks if the user has input both a username once and a password twice,
+//checks that the passwords match, creates an account and a session, and redirects
+//them to the incomplete task page
 const signup = async (req,res) => {
   const username = `${req.body.username}`;
   const pass = `${req.body.pass}`;

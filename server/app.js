@@ -15,6 +15,8 @@ const router = require('./router.js');
 const port = process.env.PORT || process.env.NODE_PORT || 3000;
 
 const dbURI = process.env.MONGODB_URI || 'mongodb://localhost/TaskTracker';
+
+//Connects to mongoos
 mongoose.connect(dbURI).catch((err) => {
     if(err){
         console.log('Could not connect to database');
@@ -22,12 +24,14 @@ mongoose.connect(dbURI).catch((err) => {
     }
 });
 
+//Creates a redis client from the url
 const redisClient = redis.createClient({
     url: process.env.REDISCLOUD_URL,
 });
 
 redisClient.on('error', err => console.log('Redis Client Error', err));
 
+//Connects to the redis client
 redisClient.connect().then(() =>{
     
     const app = express();

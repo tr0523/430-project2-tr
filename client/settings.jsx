@@ -5,6 +5,11 @@ const {createRoot} = require('react-dom/client');
 
 var reloadingFromServer = false;
 
+//Handles the password changing process
+//If the user has input a password twice
+//and both entries of the password are the same,
+//passes them along to be authenticated and change the account's password.
+//If not, passes along an error message.
 const handlePasswordChange = (e, onPasswordChange) => {
     e.preventDefault();
     helper.hideError();
@@ -22,63 +27,40 @@ const handlePasswordChange = (e, onPasswordChange) => {
         return false;
     }
 
-    //Probably base this off of the move task code??
-    //checkpoint
-    helper.changePassword(e.target.action, {pass}, onPasswordChange);
+    helper.postData(e.target.action, {pass}, onPasswordChange);
     
     return false;
 }
 
+//Handles changing whether or not the user is in plus mode based on
+//their input, and passes along their input so their status can be
+//updated.
 const handlePlusMode = (e, onPlusChange) => {
     e.preventDefault();
     helper.hideError();
 
     const plusStatus = e.target.querySelector('#plusActive').checked;
 
-
-    //Probably base this off of the move task code??
-    //checkpoint
-    helper.changePlusStatus(e.target.action, {plusStatus}, onPlusChange);
+    helper.postData(e.target.action, {plusStatus}, onPlusChange);
     
     return false;
 }
 
-//handleColorChange
+//Handles changing the user's choice of color
+//Passes along their input color to change their color customization
 const handleColorChange = (e, onColorChange) => {
     e.preventDefault();
     helper.hideError();
 
     const newColor = e.target.querySelector('#detailColor').value;
 
-    helper.changeDetailColor(e.target.action, {newColor}, onColorChange);
+    helper.postData(e.target.action, {newColor}, onColorChange);
     
     return false;
 }
 
-const handleEditTask = (e, onPasswordChange) => {
-    e.preventDefault();
-    helper.hideError();
-
-    const done = true;
-    const createdDate = e.target.querySelector('.createdDate').innerHTML;
-    reloadingFromServer = true;
-
-    helper.moveTask(e.target.action, {done,createdDate}, onPasswordChange);
-    
-    return false;
-}
-
-const handleSort = (e, onTaskSorted) => {
-    e.preventDefault();
-    helper.hideError();
-
-    showOverdue = e.target.querySelector('#showOverdue').checked;
-    showUpcoming = e.target.querySelector('#showUpcoming').checked;
-
-    helper.sortTaskReload(onTaskSorted);
-    return false;
-}
-
+//The form to change your password.
+//The user can input a password and a password again.
 const PasswordChangeForm = (props) => {
     return (
         <form id="passwordForm"
@@ -97,7 +79,8 @@ const PasswordChangeForm = (props) => {
     );
 };
 
-
+//The form to change to or from plus mode, with a check box as input
+//Also shows the previous status choice
 const PlusModeForm = (props) => {
     const [account, setAccount] = useState(props.account);
 
@@ -109,8 +92,6 @@ const PlusModeForm = (props) => {
         };
         loadAccountFromServer();
     }, [props.reloadTasks]);
-        //Edit default checked to correspond to user status
-        //checkpoint
 
     const plusForm = account.map(plusCheck =>{        
           return (
@@ -137,7 +118,9 @@ const PlusModeForm = (props) => {
     
 };
 
-
+//A form to pick and submit a new color, if the user has plus mode.
+//If not, tells them they can get color customization with plus mode
+//Also shows the hex code of the previous color
 const ColorSwapForm = (props) => {
     const [account, setAccount] = useState(props.account);
 
@@ -186,6 +169,7 @@ const ColorSwapForm = (props) => {
     
 };
 
+//Updates the color of the details on the page to match the user's choices.
 const ColorCheck = (props) => {
     const [account, setAccount] = useState(props.account);
 
@@ -219,6 +203,10 @@ const ColorCheck = (props) => {
     );
 };
 
+//The page for the settings, with a password changing form,
+//a form to switch to or from plus mode, and a form to do color 
+//customization when in plus mode.
+//Also loads the update to the color scheme.
 const Settings = () => {
 
     return (
@@ -241,6 +229,7 @@ const Settings = () => {
     );
 };
 
+//Initializes the settings page.
 const init = () => {
     const root = createRoot(document.getElementById('settings'));
     root.render(<Settings />);

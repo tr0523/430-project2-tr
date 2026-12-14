@@ -4,6 +4,8 @@ const _ = require('underscore');
 const setTitle = (title) => _.escape(title).trim();
 const setDescription = (description) => _.escape(description).trim();
 
+//The data stored by a task
+//Includes a title, due date, description, done status, owner, and date of creation
 const TaskSchema = new mongoose.Schema({
     title: {
         type: String,
@@ -38,6 +40,7 @@ const TaskSchema = new mongoose.Schema({
     },
 });
 
+// Converts the doc to something that can be stored in redis.
 TaskSchema.statics.toAPI = (doc) => ({
     title: doc.title,
     dueDate: doc.dueDate,

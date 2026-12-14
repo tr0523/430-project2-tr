@@ -1,10 +1,13 @@
 const models = require('../models');
 const Account = models.Account;
 
+//Renders the settings page
 const settingsPage = (req,res) => {
     return res.status(200).render('settings');
 };
 
+//Generates a hash for the new password, changes it to be
+//user's password, and reloads the page
 const passwordChange = async (req,res) => { 
     const newPassword = req.body.pass;
 
@@ -23,6 +26,7 @@ const passwordChange = async (req,res) => {
     }
 };
 
+//Updates if the user is in plus mode or not, and reloads the page
 const plusStatusChange = async (req,res) => { 
     const newStatus = req.body.plusStatus;
 
@@ -37,7 +41,7 @@ const plusStatusChange = async (req,res) => {
     }
 };
 
-//colorDetailsChange
+//Updates the user's choice of color, and reloads the page
 const colorDetailsChange = async (req,res) => { 
     const newColor = req.body.newColor;
 
@@ -52,6 +56,7 @@ const colorDetailsChange = async (req,res) => {
     }
 };
 
+//Retrieves the user's account
 const getAccount = async (req,res) => {
     try{
         const query = {username: req.session.account.username};
@@ -61,10 +66,11 @@ const getAccount = async (req,res) => {
         return res.status(200).json({account: docs});
     } catch(err){
         console.log(err);
-        return res.status(500).json({error: 'Error retrieving tasks!'});
+        return res.status(500).json({error: 'Error retrieving account!'});
     }
 };
 
+//Retrieves the user's chosen color
 const getColor = async (req,res) => {
     try{
         const query = {username: req.session.account.username};
@@ -73,7 +79,7 @@ const getColor = async (req,res) => {
         return res.status(200).json({color: account.detailColor});
     } catch(err){
         console.log(err);
-        return res.status(500).json({error: 'Error retrieving tasks!'});
+        return res.status(500).json({error: 'Error retrieving color!'});
     }
 };
 

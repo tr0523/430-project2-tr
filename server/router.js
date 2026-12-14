@@ -1,6 +1,7 @@
 const controllers = require('./controllers');
 const mid = require('./middleware')
 
+//Directs the user to the right method based on their request
 const router = (app) => {
     app.get('/getTasks', mid.requiresLogin, controllers.Task.getTasks);
 

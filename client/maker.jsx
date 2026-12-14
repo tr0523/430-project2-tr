@@ -7,6 +7,10 @@ var showOverdue = true;
 var showUpcoming = true;
 var reloadingFromServer = false;
 
+//Handles the process of creating a task
+//If the user has input a title, due date, and description,
+//passes them and the completion status along to be made into a task.
+//If not, passes along an error
 const handleTask = (e, onTaskAdded) => {
     e.preventDefault();
     helper.hideError();
@@ -26,6 +30,8 @@ const handleTask = (e, onTaskAdded) => {
     return false;
 }
 
+//Handles when the completion status of tasks need to be edited
+//Passes on the new completion status and the created date of the task 
 const handleEditTask = (e, onTaskMoved) => {
     e.preventDefault();
     helper.hideError();
@@ -34,11 +40,14 @@ const handleEditTask = (e, onTaskMoved) => {
     const createdDate = e.target.querySelector('.createdDate').innerHTML;
     reloadingFromServer = true;
 
-    helper.moveTask(e.target.action, {done,createdDate}, onTaskMoved);
+    helper.postData(e.target.action, {done,createdDate}, onTaskMoved);
     
     return false;
 }
 
+//Handles when the tasks need to be sorted
+//Updates the showOverdue and showUpcoming variables based on input
+//Then passes along the method to reload the tasks 
 const handleSort = (e, onTaskSorted) => {
     e.preventDefault();
     helper.hideError();
@@ -50,9 +59,10 @@ const handleSort = (e, onTaskSorted) => {
     return false;
 }
 
+//The form to create a task
+//The user can input a title for it, a description, a due date, 
+//and a completion status
 const TaskForm = (props) => {
-
-
     return(
         <form id="taskForm"
             onSubmit={(e) => handleTask(e,props.triggerReload)}
@@ -74,6 +84,7 @@ const TaskForm = (props) => {
     );
 };
 
+//The form to select how the tasks will be sorted, based on if they are overdue or upcoming
 const SortForm = (props) => {
     return(
         <form id="sortForm"
@@ -91,10 +102,16 @@ const SortForm = (props) => {
     );
 };
 
+//The list of tasks
+//Loads the tasks from the server
+//Checks if the list is empty and displays an empty list if so
+//If there are task, displays them if they are incomplete and
+//match the current sorting parameters.
 const TaskList = (props) => {
     const [tasks, setTasks] = useState(props.tasks);
 
     useEffect(() => {
+        //Loads the tasks from the server
         const loadTasksFromServer = async () => {
             const response = await fetch('/getTasks');
             const data = await response.json();
@@ -103,6 +120,7 @@ const TaskList = (props) => {
         loadTasksFromServer();
     }, [props.reloadTasks]);
 
+    //Loads the tasks from the server
     const loadTasksFromServer = async () => {
             const response = await fetch('/getTasks');
             const data = await response.json();
@@ -129,6 +147,8 @@ const TaskList = (props) => {
         );
     }
 
+    //Maps each of the tasks to display, if they are incomplete and
+    //match the current sorting parameters
     const taskNodes = tasks.map(task =>{
         var currentTime = Date.now();
         
@@ -160,6 +180,7 @@ const TaskList = (props) => {
     );
 };
 
+//Updates the color of the details on the page to match the user's choices.
 const ColorCheck = (props) => {
     const [account, setAccount] = useState(props.account);
 
@@ -193,6 +214,9 @@ const ColorCheck = (props) => {
     );
 };
 
+//The page for the incompleted tasks, with a sidebar, a form to create tasks,
+//the list of tasks, and a form to choose how they are sorted.
+//Also loads the update to the color scheme.
 const App = () => {
     const [reloadTasks, setReloadTasks] = useState(false);
     return (
@@ -221,6 +245,7 @@ const App = () => {
     );
 };
 
+//Initializes the page of incompleted tasks
 const init = () => {
     const root = createRoot(document.getElementById('app'));
     root.render(<App />);
